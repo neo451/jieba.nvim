@@ -25,10 +25,7 @@ c_module "cppjieba" {
   words = Cut(${this}, ${s}, len);
   lua_newtable(L);
   for (i = 1, x = words; x && x->word; x++) {
-      char *p = (char *)malloc(x->len + 1);
-      strncpy(p, x->word, x->len);
-      p[x->len] = '\0';
-      lua_pushstring(L, p);
+      lua_pushlstring(L, x->word, x->len);
       lua_rawseti(L, -2, i++);
   }
   FreeWords(words);
