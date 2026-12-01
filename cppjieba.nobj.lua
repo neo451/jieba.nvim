@@ -4,8 +4,9 @@ c_module "cppjieba" {
     use_globals = true,
     include "jieba.h",
     object "Jieba" {
+        userdata_type = "simple",
         constructor {
-            c_call "Jieba *>1" "NewJieba" { "const char *", "dict_path",
+            c_call "Jieba" "NewJieba" { "const char *", "dict_path",
                 "const char *", "model_path", "const char *", "user_dict_path",
                 "const char *", "idf_path", "const char *", "stop_word_path" },
         },
